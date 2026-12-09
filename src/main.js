@@ -1,31 +1,75 @@
 import './main.css';
 
-const io = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry, index) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add('visible'), index * 50);
-        io.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.06, rootMargin: '0px 0px -30px 0px' },
-);
-document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if ('IntersectionObserver' in window && !prefersReducedMotion) {
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), Math.min(index, 4) * 50);
+          io.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.06, rootMargin: '0px 0px -30px 0px' },
+  );
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
+}
 
 const menuButton = document.getElementById('menuBtn');
 const mobileMenu = document.getElementById('mob');
-menuButton?.addEventListener('click', () => mobileMenu?.classList.toggle('hidden'));
+
+function setMenu(open) {
+  if (!mobileMenu || !menuButton) return;
+  mobileMenu.classList.toggle('hidden', !open);
+  menuButton.setAttribute('aria-expanded', String(open));
+}
+menuButton?.addEventListener('click', () => {
+  setMenu(mobileMenu?.classList.contains('hidden') ?? false);
+});
+mobileMenu?.querySelectorAll('a').forEach((link) => {
+  link.addEventListener('click', () => setMenu(false));
+});
+window.matchMedia('(min-width: 768px)').addEventListener?.('change', (event) => {
+  if (event.matches) setMenu(false);
+});
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch { ok = false; }
+    area.remove();
+    return ok;
+  }
+}
 
 document.querySelectorAll('.cmd-copy').forEach((el) => {
-  el.addEventListener('click', async () => {
+  let timer;
+  const run = async () => {
     const text = el.querySelector('code')?.textContent ?? '';
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      return;
-    }
+    if (!text || !(await copyText(text))) return;
     el.classList.add('copied');
-    setTimeout(() => el.classList.remove('copied'), 1500);
+    clearTimeout(timer);
+    timer = setTimeout(() => el.classList.remove('copied'), 1500);
+  };
+  el.addEventListener('click', run);
+  el.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      run();
+    }
   });
 });

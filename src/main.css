@@ -1,5 +1,30 @@
 @import "tailwindcss";
 
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: #c8553a;
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid #e8a490;
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
 @theme {
   --font-sans: "Outfit", "Noto Sans SC", system-ui, sans-serif;
 
@@ -66,7 +91,8 @@
   font-family: "Outfit", sans-serif;
   color: #a8a29e;
 }
-.cmd-copy:hover::after {
+.cmd-copy:hover::after,
+.cmd-copy:focus-visible::after {
   opacity: 1;
 }
 .cmd-copy.copied::after {
