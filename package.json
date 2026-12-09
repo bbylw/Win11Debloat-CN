@@ -1,0 +1,22 @@
+{
+  "name": "win11debloat-cn",
+  "version": "2026.10.30",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.28.0",
+  "engines": {
+    "node": ">=20",
+    "pnpm": ">=12"
+  },
+  "scripts": {
+    "dev": "vp dev",
+    "build": "vp build",
+    "preview": "vp preview",
+    "check": "vp check"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "tailwindcss": "4.3.5",
+    "vite-plus": "1.10.0"
+  }
+}

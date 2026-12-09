@@ -3,43 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Win11Debloat 中文说明：轻量级 PowerShell 脚本，快速移除预装应用、禁用遥测与广告，并支持简体中文界面。跟随上游 2026.10.30 更新。">
     <title>Win11Debloat - 快速清理和自定义您的 Windows 体验</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-    <script>
-    tailwind.config = {
-        theme: {
-            extend: {
-                fontFamily: { sans: ['Outfit', '"Noto Sans SC"', 'system-ui', 'sans-serif'] },
-                colors: {
-                    stone: {
-                        925: '#1a1816',
-                        950: '#110f0d',
-                    },
-                    ember: { DEFAULT: '#c8553a', light: '#e8a490', dim: 'rgba(200,85,58,0.1)' },
-                    sea:   { DEFAULT: '#3a7cc8', light: '#90b8e8', dim: 'rgba(58,124,200,0.1)' },
-                    moss:  { DEFAULT: '#4a8c5e', light: '#90c8a0', dim: 'rgba(74,140,94,0.1)' },
-                    plum:  { DEFAULT: '#7c5ac8', light: '#b8a0e8', dim: 'rgba(124,90,200,0.1)' },
-                    gold:  { DEFAULT: '#b89040', light: '#e0c890', dim: 'rgba(184,144,64,0.1)' },
-                    sky:   { DEFAULT: '#4aabb8', light: '#90dce0', dim: 'rgba(74,171,184,0.1)' },
-                },
-            }
-        }
-    }
-    </script>
-    <style>
-        .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.5s cubic-bezier(0.16,1,0.3,1), transform 0.5s cubic-bezier(0.16,1,0.3,1); }
-        .reveal.visible { opacity: 1; transform: none; }
-        @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
-
-        .cmd-copy { position: relative; cursor: pointer; }
-        .cmd-copy::after { content: '点击复制'; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 11px; opacity: 0; transition: opacity 0.2s; font-family: 'Outfit', sans-serif; color: #a8a29e; }
-        .cmd-copy:hover::after { opacity: 1; }
-        .cmd-copy.copied::after { content: '已复制 ✓'; color: #4a8c5e; opacity: 1; }
-
-        .feat-row { transition: background-color 0.2s; }
-        .feat-row:hover { background-color: rgba(255,255,255,0.02); }
-    </style>
+    <script type="module" src="/src/main.js"></script>
 </head>
 <body class="bg-stone-950 text-stone-300 font-sans antialiased">
 
@@ -61,7 +30,7 @@
                 GitHub
             </a>
         </div>
-        <button class="md:hidden text-stone-500" onclick="document.getElementById('mob').classList.toggle('hidden')" aria-label="菜单">
+        <button class="md:hidden text-stone-500" id="menuBtn" aria-label="菜单">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
         </button>
     </div>
@@ -95,7 +64,7 @@
             </h1>
 
             <p class="text-lg text-stone-400 max-w-md leading-relaxed mb-10 reveal">
-                轻量级 PowerShell 脚本——移除垃圾软件、禁用遥测、清除广告、关闭 AI 捆绑。一步到位，不留痕迹。
+                轻量级 PowerShell 脚本——移除预装应用、禁用遥测、清除广告、关闭 AI 功能。2026.10.30 起支持 13 种界面语言，包括简体中文。
             </p>
 
             <div class="flex gap-3 flex-wrap mb-10 reveal">
@@ -181,7 +150,7 @@
                     <li class="flex gap-2.5"><span class="text-stone-600 font-mono text-xs mt-px">2</span>粘贴下方命令并回车</li>
                     <li class="flex gap-2.5"><span class="text-stone-600 font-mono text-xs mt-px">3</span>等待下载，按说明操作</li>
                 </ol>
-                <div class="cmd-copy bg-stone-950 border border-stone-800/60 rounded-md px-4 py-3 font-mono text-xs text-ember break-all leading-relaxed" onclick="navigator.clipboard.writeText(this.querySelector('code').textContent);this.classList.add('copied');setTimeout(()=>this.classList.remove('copied'),1500)">
+                <div class="cmd-copy bg-stone-950 border border-stone-800/60 rounded-md px-4 py-3 font-mono text-xs text-ember break-all leading-relaxed">
                     <code>& ([scriptblock]::Create((irm "https://debloat.raphi.re/")))</code>
                 </div>
             </div>
@@ -217,7 +186,7 @@
                     <li class="flex gap-2.5"><span class="text-stone-600 font-mono text-xs mt-px">2</span>管理员 PowerShell 中执行：</li>
                 </ol>
                 <div class="space-y-2">
-                    <div class="bg-stone-950 border border-stone-800/60 rounded-md px-4 py-2.5 font-mono text-[11px] text-plum/80 break-all leading-relaxed">Set-ExecutionPolicy Unrestricted -Scope Process -Force</div>
+                    <div class="bg-stone-950 border border-stone-800/60 rounded-md px-4 py-2.5 font-mono text-[11px] text-plum/80 break-all leading-relaxed">Set-ExecutionPolicy Bypass -Scope Process -Force</div>
                     <div class="bg-stone-950 border border-stone-800/60 rounded-md px-4 py-2.5 font-mono text-[11px] text-plum break-all leading-relaxed">.\Win11Debloat.ps1</div>
                 </div>
             </div>
@@ -252,7 +221,7 @@
                     </span>
                     <h4 class="text-sm font-bold text-stone-200">应用移除</h4>
                 </div>
-                <p class="text-[13px] text-stone-500 leading-relaxed">移除各种预装垃圾应用 (Bloatware)。可通过 Microsoft Store 重新安装。<a href="https://github.com/Raphire/Win11Debloat/wiki/App-Removal" class="text-ember ml-1 hover:underline">详情 →</a></p>
+                <p class="text-[13px] text-stone-500 leading-relaxed">移除各种预装应用，包括 Windows App 及更多 OEM 预装软件。可通过 Microsoft Store 重新安装。<a href="https://github.com/Raphire/Win11Debloat/wiki/App-Removal" class="text-ember ml-1 hover:underline">详情 →</a></p>
             </div>
 
             <!-- 隐私 -->
@@ -282,9 +251,9 @@
                     <h4 class="text-sm font-bold text-stone-200">AI 功能</h4>
                 </div>
                 <ul class="text-[13px] text-stone-500 leading-relaxed space-y-1.5">
-                    <li>• 禁用并移除 Copilot / Recall (回忆) / Click to Do</li>
+                    <li>• 禁用并移除 Copilot / Recall（回忆）</li>
                     <li>• 阻止 AI 服务 (WSAIFabricSvc) 自动启动</li>
-                    <li>• 禁用 Edge、画图、记事本中的 AI 功能</li>
+                    <li>• 禁用 Edge、Chrome、画图、记事本中的 AI 功能（含 Edge Copilot 聊天按钮）</li>
                 </ul>
             </div>
 
@@ -302,7 +271,7 @@
                     <li>• 禁用存储感知自动磁盘清理</li>
                     <li>• 禁用快速启动以确保完全关机</li>
                     <li>• 禁用 BitLocker 自动加密</li>
-                    <li>• 禁用拖拽托盘 / 现代待机网络连接</li>
+                    <li>• 禁用登录后启动应用延迟 / 现代待机网络连接</li>
                 </ul>
             </div>
 
@@ -316,7 +285,9 @@
                 </div>
                 <ul class="text-[13px] text-stone-500 leading-relaxed space-y-1.5">
                     <li>• 阻止立即获取更新 / 阻止更新后自动重启</li>
-                    <li>• 禁用传递优化（P2P 共享已下载更新）</li>
+                    <li>• 禁用通过 Windows 更新获取驱动程序更新</li>
+                    <li>• 禁用传递优化（与其他电脑共享已下载的更新）</li>
+                    <li>• 阻止自动安装设备配套应用（如 LG Monitor App、Alienware Command Center）</li>
                 </ul>
             </div>
 
@@ -346,7 +317,8 @@
                     <li>• 隐藏"推荐"和"所有应用"部分</li>
                     <li>• 禁用手机连接集成</li>
                     <li>• 禁用 Bing 搜索和 Copilot 集成</li>
-                    <li>• 禁用 Store 应用建议 / 搜索亮点 / 搜索历史</li>
+                    <li>• 禁用 Store 应用建议 / 开始菜单中的建议网站链接</li>
+                    <li>• 禁用基于 WebView2 的搜索渲染以优化内存占用</li>
                 </ul>
             </div>
 
@@ -504,22 +476,11 @@
             </div>
         </div>
         <div class="flex flex-wrap justify-between items-center gap-3 pt-5 border-t border-stone-800/50 text-[11px] text-stone-700">
-            <span>&copy; 2024 Win11Debloat · MIT License</span>
+            <span>&copy; 2026 Win11Debloat · 跟随上游 2026.10.30 · MIT License</span>
             <span>由社区用 ♥ 构建</span>
         </div>
     </div>
 </footer>
 
-<script>
-const io = new IntersectionObserver((es) => {
-    es.forEach((e, i) => {
-        if (e.isIntersecting) {
-            setTimeout(() => e.target.classList.add('visible'), i * 50);
-            io.unobserve(e.target);
-        }
-    });
-}, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-</script>
 </body>
 </html>

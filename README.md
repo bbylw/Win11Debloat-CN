@@ -1,6 +1,8 @@
 # Win11Debloat
 
-> 本文档汉化自 [Raphire/Win11Debloat](https://github.com/Raphire/Win11Debloat)
+> 本文档汉化自 [Raphire/Win11Debloat](https://github.com/Raphire/Win11Debloat)，跟随上游 **2026.10.30** 更新
+>
+> 自该版本起，脚本图形界面支持 13 种语言，包括简体中文。脚本会将上次使用的设置、偏好和日志保存在 `%LOCALAPPDATA%\Win11Debloat`（系统上下文运行时仍会回退到脚本目录）。
 
 [![GitHub Release](https://img.shields.io/github/v/release/Raphire/Win11Debloat?style=for-the-badge&label=最新版本)](https://github.com/Raphire/Win11Debloat/releases/latest)
 [![加入讨论](https://img.shields.io/badge/加入-讨论-2D9F2D?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Raphire/Win11Debloat/discussions)
@@ -59,7 +61,7 @@ Win11Debloat 是一个轻量级、易于使用的 PowerShell 脚本，旨在帮�
   3. 通过输入以下命令临时启用 PowerShell 执行策略：
 
   ```PowerShell
-  Set-ExecutionPolicy Unrestricted -Scope Process -Force
+  Set-ExecutionPolicy Bypass -Scope Process -Force
   ```
 
   4. 在 PowerShell 中，导航到文件解压的目录。例如：`cd c:\Win11Debloat`
@@ -83,7 +85,7 @@ Win11Debloat 是一个轻量级、易于使用的 PowerShell 脚本，旨在帮�
 
 #### 应用移除
 
-- 移除各种预装应用。点击[此处](https://github.com/Raphire/Win11Debloat/wiki/App-Removal)查看详情。
+- 移除各种预装应用，包括 Windows App 及更多 OEM 预装软件。点击[此处](https://github.com/Raphire/Win11Debloat/wiki/App-Removal)查看详情。
 
 #### 隐私与建议内容
 
@@ -100,19 +102,16 @@ Win11Debloat 是一个轻量级、易于使用的 PowerShell 脚本，旨在帮�
 
 - 禁用并移除 Microsoft Copilot。
 - 禁用 Windows Recall（回忆）。
-- 禁用 Click to Do（AI 文本和图像分析工具）。
 - 防止 AI 服务 (WSAIFabricSvc) 自动启动。
-- 禁用 Edge 中的 AI 功能。
-- 禁用画图（Paint）中的 AI 功能。
-- 禁用记事本（Notepad）中的 AI 功能。
+- 禁用 Edge、Chrome、画图和记事本中的 AI 功能（包括 Edge 的 Copilot 聊天按钮）。
 
 #### 系统设置
 
-- 禁用用于共享和移动文件的拖拽托盘（Drag Tray）。
 - 恢复旧版 Windows 10 风格的右键上下文菜单。
 - 关闭“提高指针精确度”（即鼠标加速）。
 - 禁用粘滞键（Sticky Keys）快捷键。
 - 禁用存储感知（Storage Sense）自动磁盘清理。
+- 禁用登录后启动应用的延迟（更快进入桌面）。
 - 禁用快速启动以确保完全关机。
 - 禁用 BitLocker 自动设备加密。
 - 禁用现代待机（Modern Standby）期间的网络连接以减少电池消耗。
@@ -121,7 +120,9 @@ Win11Debloat 是一个轻量级、易于使用的 PowerShell 脚本，旨在帮�
 
 - 阻止 Windows 在更新可用时立即获取更新。
 - 阻止登录后更新引起的自动重启。
-- 禁用与其他电脑共享已下载的更新（传递优化）。
+- 禁用通过 Windows 更新获取驱动程序更新。
+- 禁用与其他电脑共享已下载的更新（传递优化 Delivery Optimization）。
+- 阻止自动安装设备配套应用（如 LG Monitor App、Alienware Command Center）。
 
 #### 外观
 
@@ -137,9 +138,7 @@ Win11Debloat 是一个轻量级、易于使用的 PowerShell 脚本，旨在帮�
 - 禁用开始菜单中的“手机连接”移动设备集成。
 - 禁用 Windows 搜索中的 Bing 网络搜索和 Copilot 集成。
 - 禁用 Windows 搜索中的 Microsoft Store 应用建议。
-- 禁用任务栏搜索框中的搜索亮点（动态/品牌内容）。
-- 禁用本地 Windows 搜索历史记录。
-
+- 禁用基于 WebView2 的搜索渲染，以优化 Windows 搜索的内存占用。
 #### 任务栏
 
 - 将任务栏图标向左对齐。
@@ -193,3 +192,15 @@ Win11Debloat 是一个轻量级、易于使用的 PowerShell 脚本，旨在帮�
 ## 许可证
 
 Win11Debloat 采用 MIT 许可证。更多信息请参阅 LICENSE 文件。
+
+## 本站开发
+
+本站（中文说明页）使用 Vite Plus + pnpm 构建，版本见 `packageManager` 字段。
+
+```powershell
+corepack enable
+pnpm install
+pnpm dev      # 本地开发（vp dev）
+pnpm build    # 生产构建（vp build）
+pnpm check    # 格式、lint 与类型检查（vp check）
+```

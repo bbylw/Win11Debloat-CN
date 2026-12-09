@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", "Noto Sans SC", system-ui, sans-serif;
+
+  --color-stone-925: #1a1816;
+  --color-stone-950: #110f0d;
+
+  --color-ember: #c8553a;
+  --color-ember-light: #e8a490;
+  --color-ember-dim: rgba(200, 85, 58, 0.1);
+
+  --color-sea: #3a7cc8;
+  --color-sea-light: #90b8e8;
+  --color-sea-dim: rgba(58, 124, 200, 0.1);
+
+  --color-moss: #4a8c5e;
+  --color-moss-light: #90c8a0;
+  --color-moss-dim: rgba(74, 140, 94, 0.1);
+
+  --color-plum: #7c5ac8;
+  --color-plum-light: #b8a0e8;
+  --color-plum-dim: rgba(124, 90, 200, 0.1);
+
+  --color-gold: #b89040;
+  --color-gold-light: #e0c890;
+  --color-gold-dim: rgba(184, 144, 64, 0.1);
+
+  --color-sky: #4aabb8;
+  --color-sky-light: #90dce0;
+  --color-sky-dim: rgba(74, 171, 184, 0.1);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+.cmd-copy {
+  position: relative;
+  cursor: pointer;
+}
+.cmd-copy::after {
+  content: "点击复制";
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 11px;
+  opacity: 0;
+  transition: opacity 0.2s;
+  font-family: "Outfit", sans-serif;
+  color: #a8a29e;
+}
+.cmd-copy:hover::after {
+  opacity: 1;
+}
+.cmd-copy.copied::after {
+  content: "已复制 ✓";
+  color: #4a8c5e;
+  opacity: 1;
+}
+
+.feat-row {
+  transition: background-color 0.2s;
+}
+.feat-row:hover {
+  background-color: rgba(255, 255, 255, 0.02);
+}
