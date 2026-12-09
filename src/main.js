@@ -33,9 +33,27 @@ menuButton?.addEventListener('click', () => {
 mobileMenu?.querySelectorAll('a').forEach((link) => {
   link.addEventListener('click', () => setMenu(false));
 });
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && mobileMenu && !mobileMenu.classList.contains('hidden')) {
+    setMenu(false);
+    menuButton?.focus();
+  }
+});
+document.addEventListener('click', (event) => {
+  if (!mobileMenu || mobileMenu.classList.contains('hidden')) return;
+  if (menuButton?.contains(event.target) || mobileMenu.contains(event.target)) return;
+  setMenu(false);
+});
 window.matchMedia('(min-width: 768px)').addEventListener?.('change', (event) => {
   if (event.matches) setMenu(false);
 });
+
+const siteNav = document.getElementById('siteNav');
+if (siteNav) {
+  const updateNav = () => siteNav.classList.toggle('scrolled', window.scrollY > 8);
+  updateNav();
+  window.addEventListener('scroll', updateNav, { passive: true });
+}
 
 async function copyText(text) {
   try {

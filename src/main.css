@@ -7,6 +7,11 @@
   }
   body {
     text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  section[id] {
+    scroll-margin-top: 4.5rem;
   }
   ::selection {
     background: #c8553a;
@@ -56,6 +61,260 @@
   --color-sky-dim: rgba(74, 171, 184, 0.1);
 }
 
+/* ── Navigation ─────────────────────────────────────────── */
+.nav-shell {
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.nav-shell.scrolled {
+  background-color: rgba(17, 15, 13, 0.92);
+  border-bottom-color: rgba(41, 37, 36, 0.9);
+  box-shadow: 0 18px 40px -28px #000;
+}
+.nav-brand svg {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-brand:hover svg {
+  transform: rotate(-6deg) scale(1.06);
+}
+.nav-link {
+  position: relative;
+  transition: color 0.2s ease;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0;
+  transform: scaleX(0.5);
+  transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  opacity: 0.55;
+  transform: none;
+}
+#menuBtn {
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+#menuBtn:hover {
+  color: #e7e5e4;
+}
+
+/* ── Buttons ────────────────────────────────────────────── */
+.btn {
+  position: relative;
+  transition:
+    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.25s ease;
+}
+.btn:hover {
+  transform: translateY(-1px);
+}
+.btn:active {
+  transform: translateY(0) scale(0.985);
+}
+.btn-primary {
+  background-image: linear-gradient(180deg, #d4634a, #c8553a 55%, #b54a31);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 10px 26px -14px rgba(200, 85, 58, 0.9);
+}
+.btn-primary:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 16px 34px -14px rgba(200, 85, 58, 1);
+}
+.btn-moss {
+  background-image: linear-gradient(180deg, #57996a, #4a8c5e 55%, #3f7c51);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 10px 26px -14px rgba(74, 140, 94, 0.85);
+}
+.btn-moss:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 16px 34px -14px rgba(74, 140, 94, 0.95);
+}
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.015);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.045);
+}
+
+/* ── Hero backdrop ──────────────────────────────────────── */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 75% 65% at 55% 5%, #000 10%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 55% 5%, #000 10%, transparent 72%);
+}
+
+/* ── Terminal preview ───────────────────────────────────── */
+.preview-frame {
+  border-color: rgba(255, 255, 255, 0.07);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 40px 90px -50px #000,
+    0 0 0 1px rgba(0, 0, 0, 0.5);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease;
+}
+.preview-frame:hover {
+  transform: translateY(-3px) scale(1.004);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 60px 110px -55px #000,
+    0 0 0 1px rgba(0, 0, 0, 0.5);
+}
+
+/* ── Icon tiles ─────────────────────────────────────────── */
+.icon-tile {
+  position: relative;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease;
+}
+.icon-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  pointer-events: none;
+}
+.feat-row:hover .icon-tile {
+  transform: translateY(-1px) scale(1.08);
+}
+
+/* ── Feature rows ───────────────────────────────────────── */
+.feat-row {
+  position: relative;
+  transition: background-color 0.25s ease;
+}
+.feat-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #e8a490, #c8553a);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.feat-row:hover {
+  background-color: rgba(255, 255, 255, 0.022);
+}
+.feat-row:hover::before {
+  opacity: 0.9;
+}
+
+/* ── Cards in divided grids ─────────────────────────────── */
+/* ── Feature lists ──────────────────────────────────────── */
+.feature-list li {
+  position: relative;
+  padding-left: 0.95rem;
+}
+.feature-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.4;
+}
+.feature-list li a {
+  font-weight: 500;
+}
+
+.card-hover {
+  transition: background-color 0.25s ease;
+}
+.card-hover:hover {
+  background-color: #1f1c19;
+}
+
+/* ── Copy command ───────────────────────────────────────── */
+.cmd-copy {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.cmd-copy code {
+  min-width: 0;
+  flex: 1;
+}
+@media (max-width: 639px) {
+  .cmd-copy {
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+  }
+  .cmd-copy code {
+    flex-basis: 100%;
+  }
+  .cmd-hint {
+    margin-left: auto;
+  }
+}
+.cmd-copy:hover {
+  border-color: rgba(200, 85, 58, 0.45);
+  background-color: #16130f;
+}
+.cmd-copy:focus-visible {
+  border-color: rgba(232, 164, 144, 0.6);
+}
+.cmd-hint {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6b6560;
+  transition: color 0.2s ease;
+}
+.cmd-hint svg {
+  width: 12px;
+  height: 12px;
+}
+.cmd-copy:hover .cmd-hint {
+  color: #a8a29e;
+}
+.cmd-hint-done {
+  display: none;
+  color: #6bb380;
+  letter-spacing: 0.02em;
+}
+.cmd-copy.copied .cmd-hint-copy {
+  display: none;
+}
+.cmd-copy.copied .cmd-hint-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.cmd-copy.copied {
+  border-color: rgba(74, 140, 94, 0.45);
+}
+
+/* ── Reveal on scroll ───────────────────────────────────── */
 .reveal {
   opacity: 0;
   transform: translateY(20px);
@@ -73,37 +332,4 @@
     transform: none;
     transition: none;
   }
-}
-
-.cmd-copy {
-  position: relative;
-  cursor: pointer;
-}
-.cmd-copy::after {
-  content: "点击复制";
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 11px;
-  opacity: 0;
-  transition: opacity 0.2s;
-  font-family: "Outfit", sans-serif;
-  color: #a8a29e;
-}
-.cmd-copy:hover::after,
-.cmd-copy:focus-visible::after {
-  opacity: 1;
-}
-.cmd-copy.copied::after {
-  content: "已复制 ✓";
-  color: #4a8c5e;
-  opacity: 1;
-}
-
-.feat-row {
-  transition: background-color 0.2s;
-}
-.feat-row:hover {
-  background-color: rgba(255, 255, 255, 0.02);
 }
